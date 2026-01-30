@@ -40,3 +40,4 @@ E:\NETCore\GoogleReportBuy\obj\Debug\net8.0\refint\GoogleReportBuy.dll
 E:\NETCore\GoogleReportBuy\obj\Debug\net8.0\GoogleReportBuy.pdb
 E:\NETCore\GoogleReportBuy\obj\Debug\net8.0\GoogleReportBuy.genruntimeconfig.cache
 E:\NETCore\GoogleReportBuy\obj\Debug\net8.0\ref\GoogleReportBuy.dll
+E:\NETCore\GoogleReportBuy\obj\Debug\net8.0\GoogleReportBuy.sourcelink.json

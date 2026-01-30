@@ -1,0 +1,309 @@
+步驟 1：取得 LINE Notify Token
+1.前往 https://notify-bot.line.me/
+2.用你的 LINE 帳號登入
+3.點擊右上角你的名字 → 「個人頁面」
+4.滑到下方「發行權杖」區域
+5.點擊「發行權杖」
+6.輸入權杖名稱（例如：代購系統通知）
+7.選擇要接收通知的聊天室（可選「透過1對1聊天接收」或特定群組）
+8.點擊「發行」
+9.複製產生的 Token（只會顯示一次！）
+
+
+步驟 2：安裝 NuGet 套件
+在專案目錄執行：
+
+cd E:\NETCore\GoogleReportBuy
+dotnet add package Newtonsoft.Json
+
+
+步驟 3：修改 appsettings.json
+
+{
+    "Logging": {
+        "LogLevel": {
+            "Default": "Information",
+            "Microsoft.AspNetCore": "Warning"
+        }
+    },
+    "AllowedHosts": "*",
+    "NotificationSettings": {
+        "LineNotifyToken": "在這裡貼上你的LINE Notify Token",
+        "AdminEmail": "cpcok1112@gmail.com"
+    },
+    "GoogleFormUrl": "https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform"
+}
+
+
+步驟 4：新增 LineNotifyService.cs
+在 Services 資料夾新增檔案：
+
+using System.Text;
+
+namespace GoogleReportBuy.Services
+{
+    public class LineNotifyService
+    {
+        private readonly HttpClient _httpClient;
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<LineNotifyService> _logger;
+        private const string LINE_NOTIFY_API = "https://notify-api.line.me/api/notify";
+
+        public LineNotifyService(IConfiguration configuration, ILogger<LineNotifyService> logger)
+        {
+            _httpClient = new HttpClient();
+            _configuration = configuration;
+            _logger = logger;
+        }
+
+        public async Task<bool> SendNotificationAsync(string message)
+        {
+            try
+            {
+                var token = _configuration["NotificationSettings:LineNotifyToken"];
+
+                if (string.IsNullOrEmpty(token))
+                {
+                    _logger.LogError("LINE Notify Token 未設定");
+                    return false;
+                }
+
+                _logger.LogInformation("正在發送 LINE Notify 通知...");
+
+                // 設定 Authorization Header
+                _httpClient.DefaultRequestHeaders.Clear();
+                _httpClient.DefaultRequestHeaders.Add("Authorization", $"Bearer {token}");
+
+                // 準備表單資料
+                var content = new FormUrlEncodedContent(new[]
+                {
+                    new KeyValuePair<string, string>("message", message)
+                });
+
+                // 發送 POST 請求
+                var response = await _httpClient.PostAsync(LINE_NOTIFY_API, content);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    _logger.LogInformation("LINE Notify 通知發送成功");
+                    return true;
+                }
+                else
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    _logger.LogError("LINE Notify 發送失敗: {StatusCode} - {Error}", 
+                        response.StatusCode, errorContent);
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "發送 LINE Notify 時發生錯誤: {Message}", ex.Message);
+                return false;
+            }
+        }
+    }
+}
+
+
+
+步驟 5：修改 EmailService.cs（改用 LINE Notify）
+
+using GoogleReportBuy.Models;
+using System.Text;
+
+namespace GoogleReportBuy.Services
+{
+    public class EmailService
+    {
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<EmailService> _logger;
+        private readonly LineNotifyService _lineNotifyService;
+
+        public EmailService(IConfiguration configuration, ILogger<EmailService> logger, LineNotifyService lineNotifyService)
+        {
+            _configuration = configuration;
+            _logger = logger;
+            _lineNotifyService = lineNotifyService;
+        }
+
+        public async Task<bool> SendOrderNotificationAsync(OrderViewModel order)
+        {
+            try
+            {
+                _logger.LogInformation("準備發送訂單通知，顧客: {CustomerName}", order.CustomerName);
+
+                // 產生 LINE Notify 訊息
+                var message = GenerateLineNotifyMessage(order);
+
+                // 發送 LINE Notify
+                var result = await _lineNotifyService.SendNotificationAsync(message);
+
+                if (result)
+                {
+                    _logger.LogInformation("訂單通知已成功發送");
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "發送訂單通知時發生錯誤: {Message}", ex.Message);
+                return false;
+            }
+        }
+
+        private string GenerateLineNotifyMessage(OrderViewModel order)
+        {
+            var sb = new StringBuilder();
+            
+            sb.AppendLine();
+            sb.AppendLine("📦 【新訂單通知】");
+            sb.AppendLine("══════════════════");
+            sb.AppendLine();
+            sb.AppendLine("👤 顧客資訊");
+            sb.AppendLine($"   姓名：{order.CustomerName}");
+            sb.AppendLine($"   信箱：{order.Email}");
+            sb.AppendLine($"   電話：{order.Phone}");
+            sb.AppendLine($"   地址：{order.Address}");
+            
+            if (!string.IsNullOrEmpty(order.Notes))
+            {
+                sb.AppendLine($"   備註：{order.Notes}");
+            }
+            
+            sb.AppendLine();
+            sb.AppendLine("🛒 訂購商品");
+            sb.AppendLine("──────────────────");
+            
+            foreach (var item in order.CartItems)
+            {
+                sb.AppendLine($"   • {item.ProductName}");
+                sb.AppendLine($"     數量: {item.Quantity} / 單價: NT${item.Price:N0}");
+                sb.AppendLine($"     小計: NT${item.Subtotal:N0}");
+            }
+            
+            sb.AppendLine("──────────────────");
+            sb.AppendLine($"💰 總計：NT${order.TotalAmount:N0}");
+            sb.AppendLine();
+            sb.AppendLine($"⏰ {DateTime.Now:yyyy/MM/dd HH:mm:ss}");
+
+            return sb.ToString();
+        }
+    }
+}
+
+
+
+步驟 6：修改 Program.cs（註冊 LineNotifyService）
+
+using GoogleReportBuy.Services;
+
+namespace GoogleReportBuy
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            builder.Services.AddControllersWithViews();
+
+            // 註冊自訂服務
+            builder.Services.AddSingleton<ProductService>();
+            builder.Services.AddSingleton<LineNotifyService>();  // 新增這行
+            builder.Services.AddScoped<EmailService>();
+
+            // 加入 Session 支援
+            builder.Services.AddDistributedMemoryCache();
+            builder.Services.AddSession(options =>
+            {
+                options.IdleTimeout = TimeSpan.FromMinutes(30);
+                options.Cookie.HttpOnly = true;
+                options.Cookie.IsEssential = true;
+            });
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseExceptionHandler("/Home/Error");
+                app.UseHsts();
+            }
+
+            app.UseHttpsRedirection();
+            app.UseStaticFiles();
+
+            app.UseRouting();
+
+            app.UseSession();
+
+            app.UseAuthorization();
+
+            app.MapControllerRoute(
+                name: "default",
+                pattern: "{controller=Home}/{action=Index}/{id?}");
+
+            app.Run();
+        }
+    }
+}
+
+
+
+步驟 7：修改 Cart.cshtml 的提示訊息（可選）
+因為改用 LINE Notify，不會寄信給顧客，可以修改成功訊息：
+
+NETCore\GoogleReportBuy\Controllers\ProductController.cs
+// 在 SubmitOrder 方法中，修改成功訊息：
+
+// ...existing code...
+
+if (emailSent)
+{
+    // 清空購物車
+    SaveCartToSession(new List<CartItem>());
+
+    TempData["SuccessMessage"] = "訂單已送出！我們已收到您的訂單，將盡快與您聯繫。";  // 修改這行
+    return RedirectToAction("OrderSuccess");
+}
+
+// ...existing code...
+
+
+步驟 8：修改 OrderSuccess.cshtml（可選）
+@{
+    ViewData["Title"] = "訂單成功";
+}
+
+<div class="text-center py-5">
+    <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 5rem;"></i>
+    </div>
+    
+    <h2 class="text-success mb-3">🎉 訂單已成功送出！</h2>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success d-inline-block">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    
+    <div class="mt-4">
+        <p class="text-muted">我們已收到您的訂單，將盡快與您聯繫確認。</p>
+        <p class="text-muted">如有任何問題，請透過以下方式聯繫我們。</p>
+    </div>
+    
+    <div class="mt-4">
+        <a asp-controller="Product" asp-action="List" class="btn btn-primary btn-lg">
+            <i class="bi bi-arrow-left me-2"></i>繼續購物
+        </a>
+    </div>
+</div>
+
+
+
+

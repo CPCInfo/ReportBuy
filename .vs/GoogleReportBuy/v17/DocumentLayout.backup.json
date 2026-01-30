@@ -3,16 +3,32 @@
   "WorkspaceRootPath": "E:\\NETCore\\GoogleReportBuy\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\product\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\product\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\product\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\product\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\product\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\product\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\product\\cart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -23,6 +39,10 @@
       "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\product\\detail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\product\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\product\\list.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -31,28 +51,8 @@
       "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{83D22CBB-BBBE-47C7-98B5-21C8A08FA0D9}|GoogleReportBuy.csproj|e:\\netcore\\googlereportbuy\\services\\productservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -78,7 +78,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 12,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -90,59 +90,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\appsettings.json",
-              "RelativeDocumentMoniker": "appsettings.json",
-              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\appsettings.json",
-              "RelativeToolTip": "appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAIBWwAoAAAApAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-01-25T06:41:49.181Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "_ViewStart.cshtml",
-              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewStart.cshtml",
-              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
-              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewStart.cshtml",
-              "RelativeToolTip": "Views\\_ViewStart.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:41:28.412Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "_ViewImports.cshtml",
-              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewImports.cshtml",
-              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
-              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewImports.cshtml",
-              "RelativeToolTip": "Views\\_ViewImports.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAyAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:41:17.145Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "OrderSuccess.cshtml",
-              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\OrderSuccess.cshtml",
-              "RelativeDocumentMoniker": "Views\\Product\\OrderSuccess.cshtml",
-              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\OrderSuccess.cshtml",
-              "RelativeToolTip": "Views\\Product\\OrderSuccess.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:41:03.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "Cart.cshtml",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\Cart.cshtml",
               "RelativeDocumentMoniker": "Views\\Product\\Cart.cshtml",
@@ -150,12 +98,11 @@
               "RelativeToolTip": "Views\\Product\\Cart.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:40:48.516Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:40:48.516Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "Detail.cshtml",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\Detail.cshtml",
               "RelativeDocumentMoniker": "Views\\Product\\Detail.cshtml",
@@ -163,12 +110,11 @@
               "RelativeToolTip": "Views\\Product\\Detail.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:40:31.315Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:40:31.315Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 9,
               "Title": "List.cshtml",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\List.cshtml",
               "RelativeDocumentMoniker": "Views\\Product\\List.cshtml",
@@ -176,12 +122,11 @@
               "RelativeToolTip": "Views\\Product\\List.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:40:11.715Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:40:11.715Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 10,
               "Title": "Index.cshtml",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Home\\Index.cshtml",
               "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
@@ -189,12 +134,11 @@
               "RelativeToolTip": "Views\\Home\\Index.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAbAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:39:25.377Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:39:25.377Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 11,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
@@ -202,60 +146,108 @@
               "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-01-25T06:38:29.676Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:38:29.676Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 4,
               "Title": "ProductController.cs",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Controllers\\ProductController.cs",
               "RelativeDocumentMoniker": "Controllers\\ProductController.cs",
               "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Controllers\\ProductController.cs",
               "RelativeToolTip": "Controllers\\ProductController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-25T06:36:19.126Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "EmailService.cs",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Services\\EmailService.cs",
               "RelativeDocumentMoniker": "Services\\EmailService.cs",
-              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Services\\EmailService.cs*",
-              "RelativeToolTip": "Services\\EmailService.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAOAAAAAAAAAA==",
+              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Services\\EmailService.cs",
+              "RelativeToolTip": "Services\\EmailService.cs",
+              "ViewState": "AgIAAEwAAAAAAAAAAAAowFIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-25T06:33:37.797Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-25T06:41:49.181Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewStart.cshtml",
+              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-25T06:41:28.412Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAwDIAAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAACEAAAAAAAAAAAAAwC4AAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-25T06:42:12.004Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 3,
               "Title": "HomeController.cs",
               "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
               "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Controllers\\HomeController.cs",
               "RelativeToolTip": "Controllers\\HomeController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAXAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAABAwCAAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-01-25T06:34:54.055Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "Views\\Product\\OrderSuccess.cshtml",
+              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\Product\\OrderSuccess.cshtml",
+              "RelativeToolTip": "Views\\Product\\OrderSuccess.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-25T06:41:03.206Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "Views\\_ViewImports.cshtml",
+              "ToolTip": "E:\\NETCore\\GoogleReportBuy\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-25T06:41:17.145Z"
             },
             {
               "$type": "Document",
@@ -267,8 +259,7 @@
               "RelativeToolTip": "Services\\ProductService.cs",
               "ViewState": "AgIAAE8AAAAAAAAAAAAowAIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T06:32:37.095Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:32:37.095Z"
             },
             {
               "$type": "Document",
@@ -280,8 +271,7 @@
               "RelativeToolTip": "Models\\OrderViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T06:31:49.137Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:31:49.137Z"
             },
             {
               "$type": "Document",
@@ -293,8 +283,7 @@
               "RelativeToolTip": "Models\\CartItem.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T06:31:28.996Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:31:28.996Z"
             },
             {
               "$type": "Document",
@@ -306,8 +295,7 @@
               "RelativeToolTip": "Models\\Product.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAuAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-01-25T06:31:02.781Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-01-25T06:31:02.781Z"
             }
           ]
         }

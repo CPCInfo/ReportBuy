@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GoogleReportBuy")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fadd225bdd59a20eabe830ad2d99fd0b31d4a42a")]
 [assembly: System.Reflection.AssemblyProductAttribute("GoogleReportBuy")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GoogleReportBuy")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

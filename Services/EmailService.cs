@@ -5,62 +5,83 @@ using MimeKit;
 
 namespace GoogleReportBuy.Services
 {
-        public class EmailService
+    public class EmailService
+    {
+        private readonly IConfiguration _configuration;
+        private readonly ILogger<EmailService> _logger;
+
+        public EmailService(IConfiguration configuration, ILogger<EmailService> logger)
         {
-            private readonly IConfiguration _configuration;
-            private readonly ILogger<EmailService> _logger;
+            _configuration = configuration;
+            _logger = logger;
+        }
 
-            public EmailService(IConfiguration configuration, ILogger<EmailService> logger)
+        public async Task<bool> SendOrderNotificationAsync(OrderViewModel order)
+        {
+            try
             {
-                _configuration = configuration;
-                _logger = logger;
-            }
+                var emailSettings = _configuration.GetSection("EmailSettings");
+                var adminEmail = emailSettings["AdminEmail"];
+                var senderEmail = emailSettings["SenderEmail"];
+                var senderPassword = emailSettings["SenderPassword"];
+                var smtpServer = emailSettings["SmtpServer"];
+                var smtpPort = int.Parse(emailSettings["SmtpPort"] ?? "587");
 
-            public async Task<bool> SendOrderNotificationAsync(OrderViewModel order)
-            {
-                try
+                // 驗證設定是否完整
+                if (string.IsNullOrEmpty(senderEmail) || string.IsNullOrEmpty(senderPassword))
                 {
-                    var emailSettings = _configuration.GetSection("EmailSettings");
-                    var adminEmail = emailSettings["AdminEmail"];
-                    var senderEmail = emailSettings["SenderEmail"];
-                    var senderPassword = emailSettings["SenderPassword"];
-                    var smtpServer = emailSettings["SmtpServer"];
-                    var smtpPort = int.Parse(emailSettings["SmtpPort"] ?? "587");
-
-                    // 建立郵件內容
-                    var message = new MimeMessage();
-                    message.From.Add(new MailboxAddress("代購系統", senderEmail));
-                    message.To.Add(new MailboxAddress("管理員", adminEmail));
-                    message.Subject = $"【新訂單通知】{order.CustomerName} - {DateTime.Now:yyyy/MM/dd HH:mm}";
-
-                    // 建立 HTML 郵件內容
-                    var bodyBuilder = new BodyBuilder();
-                    bodyBuilder.HtmlBody = GenerateOrderEmailHtml(order);
-
-                    message.Body = bodyBuilder.ToMessageBody();
-
-                    // 發送郵件
-                    using var client = new SmtpClient();
-                    await client.ConnectAsync(smtpServer, smtpPort, MailKit.Security.SecureSocketOptions.StartTls);
-                    await client.AuthenticateAsync(senderEmail, senderPassword);
-                    await client.SendAsync(message);
-                    await client.DisconnectAsync(true);
-
-                    _logger.LogInformation("訂單通知郵件已發送給管理員");
-
-                    // 發送確認信給顧客
-                    await SendCustomerConfirmationAsync(order, senderEmail, senderPassword, smtpServer, smtpPort);
-
-                    return true;
-                }
-                catch (Exception ex)
-                {
-                    _logger.LogError(ex, "發送郵件時發生錯誤");
+                    _logger.LogError("EmailSettings 設定不完整：SenderEmail 或 SenderPassword 為空");
                     return false;
                 }
-            }
 
-            private async Task SendCustomerConfirmationAsync(OrderViewModel order, string senderEmail, string senderPassword, string smtpServer, int smtpPort)
+                _logger.LogInformation("準備發送郵件到 {AdminEmail}，使用 {SenderEmail}", adminEmail, senderEmail);
+
+                // 建立郵件內容
+                var message = new MimeMessage();
+                message.From.Add(new MailboxAddress("代購系統", senderEmail));
+                message.To.Add(new MailboxAddress("管理員", adminEmail));
+                message.Subject = $"【新訂單通知】{order.CustomerName} - {DateTime.Now:yyyy/MM/dd HH:mm}";
+
+                var bodyBuilder = new BodyBuilder();
+                bodyBuilder.HtmlBody = GenerateOrderEmailHtml(order);
+                message.Body = bodyBuilder.ToMessageBody();
+
+                // 發送郵件
+                using var client = new SmtpClient();
+
+                // 設定超時時間
+                client.Timeout = 30000; // 30秒
+
+                _logger.LogInformation("正在連接 SMTP 伺服器 {Server}:{Port}", smtpServer, smtpPort);
+                await client.ConnectAsync(smtpServer, smtpPort, MailKit.Security.SecureSocketOptions.StartTls);
+
+                _logger.LogInformation("正在進行 SMTP 認證...");
+                await client.AuthenticateAsync(senderEmail, senderPassword);
+
+                _logger.LogInformation("正在發送郵件...");
+                await client.SendAsync(message);
+                await client.DisconnectAsync(true);
+
+                _logger.LogInformation("訂單通知郵件已成功發送給管理員");
+
+                // 發送確認信給顧客
+                await SendCustomerConfirmationAsync(order, senderEmail, senderPassword, smtpServer, smtpPort);
+
+                return true;
+            }
+            catch (MailKit.Security.AuthenticationException authEx)
+            {
+                _logger.LogError(authEx, "SMTP 認證失敗，請檢查 SenderEmail 和 SenderPassword 是否正確");
+                return false;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "發送郵件時發生錯誤: {Message}", ex.Message);
+                return false;
+            }
+        }
+
+        private async Task SendCustomerConfirmationAsync(OrderViewModel order, string senderEmail, string senderPassword, string smtpServer, int smtpPort)
             {
                 var message = new MimeMessage();
                 message.From.Add(new MailboxAddress("代購系統", senderEmail));

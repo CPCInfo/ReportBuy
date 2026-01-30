@@ -3,7 +3,7 @@ using GoogleReportBuy.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 
-namespace PurchaseSystem.Controllers
+namespace GoogleReportBuy.Controllers
 {
     public class ProductController : Controller
     {
