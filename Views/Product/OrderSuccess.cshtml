@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "訂單成功";
+}
+
+<div class="text-center py-5">
+    <div class="mb-4">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 100px;"></i>
+    </div>
+    <h2 class="text-success mb-3">訂單已成功送出！</h2>
+    <p class="lead text-muted">感謝您的訂購，我們已將訂單確認信發送到您的信箱。</p>
+    <p class="text-muted">如有任何問題，請聯繫我們的客服。</p>
+
+    <div class="mt-4">
+        <a asp-controller="Product" asp-action="List" class="btn btn-primary btn-lg">
+            <i class="bi bi-bag me-2"></i>繼續購物
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg ms-2">
+            <i class="bi bi-house me-2"></i>回首頁
+        </a>
+    </div>
+</div>

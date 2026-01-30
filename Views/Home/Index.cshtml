@@ -1,0 +1,99 @@
+﻿@model List<GoogleReportBuy.Models.Product>
+@{
+    ViewData["Title"] = "首頁";
+}
+
+<!-- Hero Section -->
+<div class="bg-primary text-white rounded-3 p-5 mb-5">
+    <div class="row align-items-center">
+        <div class="col-lg-8">
+            <h1 class="display-4 fw-bold">
+                <i class="bi bi-globe-asia-australia me-3"></i>專業海外代購
+            </h1>
+            <p class="lead mt-3">日本、韓國、美國、歐洲商品代購，品質保證，價格實惠！</p>
+            <a asp-controller="Product" asp-action="List" class="btn btn-light btn-lg mt-3">
+                <i class="bi bi-search me-2"></i>瀏覽商品
+            </a>
+        </div>
+        <div class="col-lg-4 text-center d-none d-lg-block">
+            <i class="bi bi-airplane display-1"></i>
+        </div>
+    </div>
+</div>
+
+<!-- 分類區 -->
+<div class="row mb-5">
+    <div class="col-12">
+        <h3 class="mb-4"><i class="bi bi-tags me-2"></i>商品分類</h3>
+    </div>
+    @foreach (var category in ViewBag.Categories as List<string>)
+    {
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Product" asp-action="List" asp-route-category="@category"
+               class="card text-decoration-none h-100 category-card">
+                <div class="card-body text-center py-4">
+                    <i class="bi bi-box-seam display-4 text-primary"></i>
+                    <h5 class="card-title mt-3">@category</h5>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<!-- 熱門商品 -->
+<div class="row">
+    <div class="col-12">
+        <h3 class="mb-4"><i class="bi bi-fire me-2 text-danger"></i>熱門商品</h3>
+    </div>
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 product-card">
+                <img src="@product.ImageUrl" class="card-img-top" alt="@product.Name"
+                     style="height: 200px; object-fit: cover;"
+                     onerror="this.src='https://via.placeholder.com/300x200?text=商品圖片'">
+                <div class="card-body">
+                    <span class="badge bg-secondary mb-2">@product.Category</span>
+                    <h5 class="card-title">@product.Name</h5>
+                    <p class="card-text text-muted small">@product.Description</p>
+                    <p class="card-text fw-bold text-danger fs-5">NT$ @product.Price.ToString("N0")</p>
+                </div>
+                <div class="card-footer bg-white border-0">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary add-to-cart" data-product-id="@product.Id">
+                            <i class="bi bi-cart-plus me-2"></i>加入購物車
+                        </button>
+                        <a asp-controller="Product" asp-action="Detail" asp-route-id="@product.Id"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-eye me-2"></i>查看詳情
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $('.add-to-cart').click(function() {
+            var btn = $(this);
+            var productId = btn.data('product-id');
+
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>處理中...');
+
+            $.post('/Product/AddToCart', { productId: productId, quantity: 1 }, function(data) {
+                if (data.success) {
+                    $('#cart-badge').text(data.cartCount).show();
+                    btn.html('<i class="bi bi-check-lg me-2"></i>已加入').addClass('btn-success').removeClass('btn-primary');
+                    setTimeout(function() {
+                        btn.html('<i class="bi bi-cart-plus me-2"></i>加入購物車').removeClass('btn-success').addClass('btn-primary').prop('disabled', false);
+                    }, 1500);
+                } else {
+                    alert(data.message);
+                    btn.html('<i class="bi bi-cart-plus me-2"></i>加入購物車').prop('disabled', false);
+                }
+            });
+        });
+    </script>
+}

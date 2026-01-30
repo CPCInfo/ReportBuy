@@ -1,0 +1,104 @@
+﻿@model GoogleReportBuy.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<nav aria-label="breadcrumb" class="mb-4">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">首頁</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Product" asp-action="List">商品列表</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card">
+            <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Name"
+                 style="max-height: 400px; object-fit: contain;"
+                 onerror="this.src='https://via.placeholder.com/400x400?text=商品圖片'">
+        </div>
+    </div>
+    <div class="col-md-6">
+        <span class="badge bg-secondary mb-2">@Model.Category</span>
+        <h2 class="mb-3">@Model.Name</h2>
+        <p class="text-muted">@Model.Description</p>
+
+        <hr>
+
+        <div class="mb-4">
+            <span class="text-muted">售價</span>
+            <h3 class="text-danger fw-bold">NT$ @Model.Price.ToString("N0")</h3>
+        </div>
+
+        @if (Model.IsAvailable)
+        {
+            <div class="mb-3">
+                <label class="form-label">購買數量</label>
+                <div class="input-group" style="max-width: 150px;">
+                    <button class="btn btn-outline-secondary" type="button" id="btn-minus">
+                        <i class="bi bi-dash"></i>
+                    </button>
+                    <input type="number" class="form-control text-center" id="quantity" value="1" min="1" max="99">
+                    <button class="btn btn-outline-secondary" type="button" id="btn-plus">
+                        <i class="bi bi-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button class="btn btn-primary btn-lg" id="add-to-cart">
+                    <i class="bi bi-cart-plus me-2"></i>加入購物車
+                </button>
+                <a asp-controller="Product" asp-action="List" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-2"></i>繼續購物
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                <i class="bi bi-exclamation-triangle me-2"></i>此商品目前缺貨中
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $('#btn-minus').click(function() {
+            var qty = parseInt($('#quantity').val());
+            if (qty > 1) {
+                $('#quantity').val(qty - 1);
+            }
+        });
+
+        $('#btn-plus').click(function() {
+            var qty = parseInt($('#quantity').val());
+            if (qty < 99) {
+                $('#quantity').val(qty + 1);
+            }
+        });
+
+        $('#add-to-cart').click(function() {
+            var btn = $(this);
+            var productId = @Model.Id;
+            var quantity = parseInt($('#quantity').val());
+
+            btn.prop('disabled', true).html('<i class="bi bi-hourglass-split me-2"></i>處理中...');
+
+            $.post('/Product/AddToCart', { productId: productId, quantity: quantity }, function(data) {
+                if (data.success) {
+                    $('#cart-badge').text(data.cartCount).show();
+                    btn.html('<i class="bi bi-check-lg me-2"></i>已加入購物車').addClass('btn-success').removeClass('btn-primary');
+                    setTimeout(function() {
+                        btn.html('<i class="bi bi-cart-plus me-2"></i>加入購物車').removeClass('btn-success').addClass('btn-primary').prop('disabled', false);
+                    }, 2000);
+                } else {
+                    alert(data.message);
+                    btn.html('<i class="bi bi-cart-plus me-2"></i>加入購物車').prop('disabled', false);
+                }
+            });
+        });
+    </script>
+}
